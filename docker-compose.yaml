@@ -1,0 +1,29 @@
+services:
+  web-init:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+      target: base
+    volumes:
+      - ./web:/app
+    command: npm install
+
+  web:
+    extends:
+      service: web-init
+    env_file:
+      - web/.env
+    command: ./node_modules/.bin/next dev
+    ports:
+      - "3002:3000" # Adjust the port as needed
+    depends_on:
+      web-init:
+        condition: service_completed_successfully
+    networks:
+      - strapi
+
+volumes:
+  db_data:
+networks:
+  strapi:
+    driver: bridge
