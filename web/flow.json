@@ -6,6 +6,12 @@
 				"testing": "0000000000000007"
 			}
 		},
+		"PayAsYouGoBilling": {
+			"source": "cadence/contracts/PayAsYouGoBilling.cdc",
+			"aliases": {
+				"testing": "0000000000000007"
+			}
+		},
 		"TestTokenMinter": {
 			"source": "cadence/contracts/mock/TestTokenMinter.cdc",
 			"aliases": {
@@ -518,7 +524,7 @@
 			}
 		},
 		"mainnet": {
-			"address": "0e5b1dececaca3a8",
+			"address": "b9793dde8694c733",
 			"key": {
 				"type": "file",
 				"location": "mainnet.pkey"
@@ -593,13 +599,11 @@
 		},
 		"mainnet": {
 			"mainnet": [
-				"ExampleConnectors"
+				"PayAsYouGoBilling"
 			]
 		},
 		"testnet": {
-			"testnet": [
-				"ExampleConnectors"
-			]
+			"testnet": []
 		}
 	}
 }
