@@ -1,8 +1,18 @@
-export default async function Home() {
- 
-  return (
-    <div className="absolute inset-0 w-full h-screen">
+'use client';
 
-    </div>
-  );
+
+export default function Home() {
+	
+
+	return (
+		<div className="page-container">
+			<div className="card">
+				<h1 className="card-title">Wallet Discovery</h1>
+				<p className="card-subtitle">
+					Connect your wallet to get started
+				</p>
+
+			</div>
+		</div>
+	);
 }

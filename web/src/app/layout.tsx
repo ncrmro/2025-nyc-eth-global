@@ -1,43 +1,19 @@
-import type { Metadata } from "next";
-import { Abel  } from "next/font/google";
-import "./globals.css";
-import { Header } from "@/components/Layout/Header";
+'use client';
 
-const abel = Abel ({
-  variable: "--font-abel",
-  subsets: ["latin"],
-  weight: ["400"],
-});
+import './globals.css';
+import '../flow-config';
 
-export const metadata: Metadata = {
-  title: "ethglobal",
-  description: "ethglobal",
-  viewport: {
-    // width: "device-width",
-    // initialScale: 1,
-    // maximumScale: 1,
-    // userScalable: false,
-  },
-};
-
-export default async function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-
-  return (
-    <html lang="en">
-      <head>
-        <link rel="manifest" href="manifest.json" />
-        
-      </head>
-      <body
-        className={`${abel.className} antialiased`}
-      >
-          <Header />
-          <main >{children}</main>
-      </body>
-    </html>
-  );
+export default function RootLayout({
+	children,
+}: {
+	children: React.ReactNode;
+}) {
+	return (
+		<html lang="en">
+			<body suppressHydrationWarning={true}>
+				{/* <AuthContextProvider>{children}</AuthContextProvider> */}
+				{children}
+			</body>
+		</html>
+	);
 }
